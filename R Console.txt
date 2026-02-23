@@ -1,0 +1,211 @@
+
+R version 4.5.2 (2025-10-31) -- "[Not] Part in a Rumble"
+Copyright (C) 2025 The R Foundation for Statistical Computing
+Platform: aarch64-apple-darwin20
+
+R is free software and comes with ABSOLUTELY NO WARRANTY.
+You are welcome to redistribute it under certain conditions.
+Type 'license()' or 'licence()' for distribution details.
+
+  Natural language support but running in an English locale
+
+R is a collaborative project with many contributors.
+Type 'contributors()' for more information and
+'citation()' on how to cite R or R packages in publications.
+
+Type 'demo()' for some demos, 'help()' for on-line help, or
+'help.start()' for an HTML browser interface to help.
+Type 'q()' to quit R.
+
+[R.app GUI 1.82 (8556) aarch64-apple-darwin20]
+
+> # ===============================
+> # STATISTICS JEOPARDY GAME
+> # ===============================
+> 
+> score <- 0
+> 
+> # Create question bank
+> questions <- list(
++ 
++   "Graphing-100" = list(
++     question = "Which graph is best for displaying categorical data?\nA) Histogram\nB) Bar Graph\nC) Scatterplot\nD) Boxplot",
++     answer = "B"
++   ),
++   
++   "Graphing-200" = list(
++     question = "Which graph is best for showing the relationship between two quantitative variables?\nA) Pie Chart\nB) Histogram\nC) Scatterplot\nD) Bar Graph",
++     answer = "C"
++   ),
++   
++   "Graphing-300" = list(
++     question = "Which graph is best for displaying the distribution of a quantitative variable?\nA) Histogram\nB) Pie Chart\nC) Bar Graph\nD) Line Graph",
++     answer = "A"
++   ),
++   
++   "DataTypes-100" = list(
++     question = "Is eye color categorical or quantitative?\nA) Categorical\nB) Quantitative",
++     answer = "A"
++   ),
++   
++   "DataTypes-200" = list(
++     question = "Is height categorical or quantitative?\nA) Categorical\nB) Quantitative",
++     answer = "B"
++   ),
++   
++   "DataTypes-300" = list(
++     question = "Is number of siblings categorical or quantitative?\nA) Categorical\nB) Quantitative",
++     answer = "B"
++   ),
++   
++   "Center-100" = list(
++     question = "Which measure of center is most affected by outliers?\nA) Mean\nB) Median",
++     answer = "A"
++   ),
++   
++   "Center-200" = list(
++     question = "Which measure of center is best for skewed data?\nA) Mean\nB) Median",
++     answer = "B"
++   ),
++   
++   "Center-300" = list(
++     question = "If a distribution is symmetric, which measure is most appropriate?\nA) Mean\nB) Median",
++     answer = "A"
++   ),
++   
++   "Spread-100" = list(
++     question = "What does IQR stand for?\nA) Interquartile Range\nB) Internal Quartile Ratio\nC) Interquality Range\nD) Internal Quality Ratio",
++     answer = "A"
++   ),
++   
++   "Spread-200" = list(
++     question = "Which measure describes the average distance from the mean?\nA) Range\nB) Standard Deviation\nC) IQR\nD) Median",
++     answer = "B"
++   ),
++   
++   "Spread-300" = list(
++     question = "The five-number summary includes: min, Q1, median, Q3, and ____?",
++     answer = "max"
++   ),
++   
++   "FiveNum-100" = list(
++     question = "What is the median in the five-number summary?",
++     answer = "middle"
++   ),
++   
++   "FiveNum-200" = list(
++     question = "Q1 represents which percentile?",
++     answer = "25"
++   ),
++   
++   "FiveNum-300" = list(
++     question = "Q3 represents which percentile?",
++     answer = "75"
++   )
++ )
+> 
+> # Function to display board
+> display_board <- function() {
++   cat("\n===== STATISTICS JEOPARDY =====\n")
++   cat("Graphing: 100 | 200 | 300\n")
++   cat("DataTypes: 100 | 200 | 300\n")
++   cat("Center: 100 | 200 | 300\n")
++   cat("Spread: 100 | 200 | 300\n")
++   cat("FiveNum: 100 | 200 | 300\n")
++   cat("===============================\n")
++ }
+> 
+> # Main Game Loop
+> while(length(questions) > 0) {
++   
++   display_board()
++   cat("Current Score:", score, "\n")
++   
++   category <- readline("Choose a category (Graphing, DataTypes, Center, Spread, FiveNum): ")
++   value <- readline("Choose a point value (100, 200, 300): ")
++   
++   key <- paste(category, value, sep = "-")
++   
++   if(key %in% names(questions)) {
++     
++     cat("\nFor", value, "points:\n")
++     cat(questions[[key]]$question, "\n")
++     
++     user_answer <- readline("Your answer: ")
++     
++     correct_answer <- questions[[key]]$answer
++     
++     if(tolower(user_answer) == tolower(correct_answer)) {
++       cat("Correct! 🎉\n")
++       score <- score + as.numeric(value)
++     } else {
++       cat("Incorrect. The correct answer was:", correct_answer, "\n")
++       score <- score - as.numeric(value)
++     }
++     
++     questions[[key]] <- NULL
++     
++   } else {
++     cat("Invalid choice or already taken. Try again.\n")
++   }
++   
++ }
+
+===== STATISTICS JEOPARDY =====
+Graphing: 100 | 200 | 300
+DataTypes: 100 | 200 | 300
+Center: 100 | 200 | 300
+Spread: 100 | 200 | 300
+FiveNum: 100 | 200 | 300
+===============================
+Current Score: 0 
+Choose a category (Graphing, DataTypes, Center, Spread, FiveNum): 
+Choose a point value (100, 200, 300): cat("\nGAME OVER!\n")
+Invalid choice or already taken. Try again.
+
+===== STATISTICS JEOPARDY =====
+Graphing: 100 | 200 | 300
+DataTypes: 100 | 200 | 300
+Center: 100 | 200 | 300
+Spread: 100 | 200 | 300
+FiveNum: 100 | 200 | 300
+===============================
+Current Score: 0 
+Choose a category (Graphing, DataTypes, Center, Spread, FiveNum): cat("Final Score:", score, "\n")
+Choose a point value (100, 200, 300): source("/Users/rubyjoseph/Documents/ruby doob.pages")
+Invalid choice or already taken. Try again.
+
+===== STATISTICS JEOPARDY =====
+Graphing: 100 | 200 | 300
+DataTypes: 100 | 200 | 300
+Center: 100 | 200 | 300
+Spread: 100 | 200 | 300
+FiveNum: 100 | 200 | 300
+===============================
+Current Score: 0 
+Choose a category (Graphing, DataTypes, Center, Spread, FiveNum): 
+Choose a point value (100, 200, 300): 
+Invalid choice or already taken. Try again.
+
+===== STATISTICS JEOPARDY =====
+Graphing: 100 | 200 | 300
+DataTypes: 100 | 200 | 300
+Center: 100 | 200 | 300
+Spread: 100 | 200 | 300
+FiveNum: 100 | 200 | 300
+===============================
+Current Score: 0 
+Choose a category (Graphing, DataTypes, Center, Spread, FiveNum): 
+Choose a point value (100, 200, 300): 
+Invalid choice or already taken. Try again.
+
+===== STATISTICS JEOPARDY =====
+Graphing: 100 | 200 | 300
+DataTypes: 100 | 200 | 300
+Center: 100 | 200 | 300
+Spread: 100 | 200 | 300
+FiveNum: 100 | 200 | 300
+===============================
+Current Score: 0 
+Choose a category (Graphing, DataTypes, Center, Spread, FiveNum): 
+Choose a point value (100, 200, 300): 
